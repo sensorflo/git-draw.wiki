@@ -4,12 +4,13 @@
 	echo 'hello world' > greeting.txt
 	git add greeting.txt
 	git commit -m 'initial commit'
+	git tag R1 -m R1
 	echo 'bye bye' > parting.txt
 	git add parting.txt
 	git commit -m 'added parting'
 	echo 'welcome' > greeting.txt
 	git add greeting.txt
-	
+
 `git-draw` will display the following image
 
 [[example.png]]
