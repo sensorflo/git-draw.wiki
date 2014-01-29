@@ -10,7 +10,7 @@
 	echo 'welcome' > greeting.txt
 	git add greeting.txt
 	
-`git-draw` will display you the following image
+`git-draw` will display the following image
 
 [[example.png]]
 
