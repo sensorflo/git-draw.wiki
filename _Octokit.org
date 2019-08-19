@@ -1,0 +1,31 @@
+def marketplace_listing
+      #random account id
+      account_id = 123456
+      authenticate_app
+      endpoint = "/marketplace_listing/accounts/#{account_id}"
+      stubbed_endpoint = "/marketplace_listing/stubbed/accounts/#{account_id}"
+
+      results = @app_client.get(endpoint) # Returns 404 Not Found error. 
+end
+
+
+def authenticate_app
+payload = {
+          # The time that this JWT was issued, _i.e._ now.
+          iat: Time.now.to_i,
+
+          # JWT expiration time (10 minute maximum)
+          exp: Time.now.to_i + (10 * 60),
+
+          # Your GitHub App's identifier number
+          iss: APP_IDENTIFIER
+      }
+
+      # Cryptographically sign the JWT.
+      jwt = JWT.encode(payload, PRIVATE_KEY, 'RS256')
+
+      # Create the Octokit client, using the JWT as the auth token.
+      accept = 'application/vnd.github.machine-man-preview+json'
+      headers = { 'Accept' => accept}
+      @app_client = Octokit::Client.new(bearer_token: jwt, headers: headers)
+end
