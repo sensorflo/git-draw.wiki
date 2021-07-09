@@ -2,7 +2,7 @@
 
 	git init
 	echo 'hello world' > greeting.txt
-	git add greeting.txt
+	git add greeting.txt/shi1
 	git commit -m 'initial commit'
 	git tag R1 -m R1
 	echo 'bye bye' > parting.txt
