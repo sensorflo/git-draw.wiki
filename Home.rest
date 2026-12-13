@@ -1,4 +1,4 @@
-`git-draw` draws nearly the full content of a tiny git repository as a graph. For example after the following few git commands
+[text](url)`git-draw` draws nearly the full content of a tiny git repository as a graph. For example after the following few git commands
 
 	git init
 	echo 'hello world' > greeting.txt
